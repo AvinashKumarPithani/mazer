@@ -99,14 +99,11 @@ function renderHealth(items) {
   if (!list) return;
 
   list.replaceChildren();
-  items.forEach((item, index) => {
-    if (index > 0 && item.type !== items[index - 1].type) {
-      const divider = document.createElement("hr");
-      list.append(divider);
-    }
-
+  items.forEach((item) => {
     const wrapper = document.createElement("div");
-    wrapper.className = "mb-4";
+    wrapper.className = "col-12 col-md-6";
+    const panel = document.createElement("div");
+    panel.className = "h-100 border rounded p-3";
     const heading = document.createElement("div");
     heading.className = "d-flex justify-content-between align-items-center mb-2";
     const name = document.createElement("span");
@@ -133,7 +130,8 @@ function renderHealth(items) {
     const detail = document.createElement("small");
     detail.className = "text-muted";
     detail.textContent = item.detail;
-    wrapper.append(heading, progressTrack, detail);
+    panel.append(heading, progressTrack, detail);
+    wrapper.append(panel);
     list.append(wrapper);
   });
 }

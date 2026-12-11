@@ -32,11 +32,11 @@
             <div class="col-md-8 col-lg-12 col-xl-9 col-xxl-7"><h6 class="text-muted font-semibold">Avg Deploy Time</h6><h6 class="font-extrabold mb-0" id="kpi-avg-deploy-time">—</h6><small id="kpi-avg-deploy-time-delta" class="kpi-delta text-muted"></small></div>
         </div></div></div></div>
     </section>
-    <section class="row mt-3" id="analytics-section" aria-label="Deployment analytics">
-        <div class="col-12"><div class="card"><div class="card-header"><h4>Monthly Deployment &amp; Build Velocity</h4><p class="text-muted mb-0">Successful and failed builds over the last 12 months</p></div><div class="card-body"><div id="chart-deployments" role="img" aria-label="Monthly successful and failed builds chart"></div></div></div></div>
+    <section class="row mt-3" aria-label="Deployment analytics">
+        <div class="col-12"><div class="card" id="analytics-section"><div class="card-header"><h4>Monthly Deployment &amp; Build Velocity</h4><p class="text-muted mb-0">Successful and failed builds over the last 12 months</p></div><div class="card-body"><div id="chart-deployments" role="img" aria-label="Monthly successful and failed builds chart"></div></div></div></div>
     </section>
-    <section class="row mt-3" id="deployments-section" aria-label="Recent deployments and service health">
-        <div class="col-12 col-xl-8"><div class="card">
+    <section class="row mt-3" id="deployments-section" aria-label="Recent deployments">
+        <div class="col-12"><div class="card">
             <div class="card-header d-flex flex-wrap align-items-center justify-content-between gap-3">
                 <div><h4>Recent Deployments</h4><p class="text-muted mb-0">Latest releases across your services</p></div>
                 <div class="d-flex flex-wrap gap-2">
@@ -49,7 +49,9 @@
                 <tbody id="deployments-table-body"></tbody>
             </table></div></div>
         </div></div>
-        <aside class="col-12 col-xl-4" aria-label="Service health and sprint progress"><div class="card"><div class="card-header"><h4>Service Health / Sprint Progress</h4></div><div class="card-body" id="service-health-list"></div></div></aside>
+    </section>
+    <section class="row mt-4" aria-label="Service health and sprint progress">
+        <div class="col-12"><div class="card"><div class="card-header"><h4>Service Health / Sprint Progress</h4></div><div class="card-body row g-3" id="service-health-list"></div></div></div>
     </section>
 </div>
 {% endblock %}
