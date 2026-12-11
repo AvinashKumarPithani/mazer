@@ -1,0 +1,31 @@
+{
+  "kpis": [
+    { "id": "kpi-active-sprints", "deltaId": "kpi-active-sprints-delta", "label": "Active Sprints", "value": "4", "delta": "+1 vs. last week", "trend": "up" },
+    { "id": "kpi-successful-builds", "deltaId": "kpi-successful-builds-delta", "label": "Successful Builds", "value": "1,284", "delta": "+8.6% this month", "trend": "up" },
+    { "id": "kpi-open-prs", "deltaId": "kpi-open-prs-delta", "label": "Open PRs", "value": "17", "delta": "3 need review", "trend": "neutral" },
+    { "id": "kpi-avg-deploy-time", "deltaId": "kpi-avg-deploy-time-delta", "label": "Avg Deploy Time", "value": "6m 42s", "delta": "−12% vs. last month", "trend": "up" }
+  ],
+  "chart": {
+    "categories": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+    "series": [
+      { "name": "Successful builds", "data": [92, 105, 98, 118, 124, 132, 141, 137, 152, 161, 174, 186] },
+      { "name": "Failed builds", "data": [8, 6, 9, 7, 5, 8, 6, 7, 5, 4, 6, 3] }
+    ]
+  },
+  "deployments": [
+    { "service": "api-gateway", "version": "v2.8.1", "branch": "main", "author": "Alex Morgan", "duration": "5m 18s", "timestamp": "2026-12-11T10:18:00+05:30", "status": "success" },
+    { "service": "web-client", "version": "v1.42.0", "branch": "release/1.42", "author": "Priya Shah", "duration": "8m 04s", "timestamp": "2026-12-11T09:52:00+05:30", "status": "warning" },
+    { "service": "billing-worker", "version": "v3.6.4", "branch": "main", "author": "Jordan Lee", "duration": "4m 46s", "timestamp": "2026-12-11T09:24:00+05:30", "status": "success" },
+    { "service": "search-indexer", "version": "v1.15.2", "branch": "feature/reindex-v2", "author": "Sam Rivera", "duration": "11m 32s", "timestamp": "2026-12-11T08:48:00+05:30", "status": "failed" },
+    { "service": "auth-service", "version": "v4.3.0", "branch": "main", "author": "Taylor Kim", "duration": "6m 11s", "timestamp": "2026-12-11T08:12:00+05:30", "status": "success" },
+    { "service": "notifications", "version": "v2.1.7", "branch": "release/2.1", "author": "Morgan Chen", "duration": "7m 03s", "timestamp": "2026-12-11T07:35:00+05:30", "status": "success" },
+    { "service": "admin-console", "version": "v1.18.3", "branch": "hotfix/session-timeout", "author": "Jamie Patel", "duration": "9m 27s", "timestamp": "2026-12-11T06:58:00+05:30", "status": "warning" },
+    { "service": "media-service", "version": "v3.0.2", "branch": "main", "author": "Riley Brooks", "duration": "5m 54s", "timestamp": "2026-12-11T06:20:00+05:30", "status": "success" }
+  ],
+  "health": [
+    { "type": "service", "name": "API Gateway", "status": "Healthy", "statusType": "success", "progress": 99.98, "detail": "99.98% uptime · 42 ms response" },
+    { "type": "service", "name": "Web Client", "status": "Degraded", "statusType": "warning", "progress": 94, "detail": "Elevated response time · 380 ms" },
+    { "type": "sprint", "name": "Sprint 24 · Core API", "status": "On track", "statusType": "primary", "progress": 72, "detail": "9 of 12 stories complete" },
+    { "type": "sprint", "name": "Sprint 25 · Platform", "status": "In progress", "statusType": "info", "progress": 38, "detail": "5 of 13 stories complete" }
+  ]
+}
