@@ -1,0 +1,24 @@
+#kpi-section .stats-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 3rem;
+  height: 3rem;
+  float: none;
+  padding: 0;
+}
+
+#kpi-section .stats-icon i {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  margin: 0;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+#kpi-section .stats-icon i::before {
+  vertical-align: middle;
+}
