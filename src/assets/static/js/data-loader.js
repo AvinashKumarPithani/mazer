@@ -138,6 +138,67 @@ function renderHealth(items) {
   });
 }
 
+function initSidebarNavigation() {
+  const sidebar = document.querySelector(".sidebar-menu");
+  if (!sidebar) return;
+
+  const links = [...sidebar.querySelectorAll(".sidebar-link")];
+  const menuItems = [...sidebar.querySelectorAll(".sidebar-item")];
+  const sectionIds = ["kpi-section", "deployments-section", "analytics-section"];
+  const sections = sectionIds
+    .map((id) => ({ id, element: document.getElementById(id) }))
+    .filter(({ element }) => element);
+
+  const setActiveItem = (item) => {
+    menuItems.forEach((menuItem) => menuItem.classList.remove("active"));
+    item?.classList.add("active");
+  };
+  const linkForHash = (hash) => links.find((link) => link.getAttribute("href") === hash);
+  const dashboardLink =
+    links.find((link) => {
+      try {
+        return new URL(link.href, window.location.href).pathname === window.location.pathname;
+      } catch {
+        return false;
+      }
+    }) ?? links.find((link) => link.textContent.trim() === "Dashboard");
+
+  const activateHash = () => {
+    const hash = window.location.hash;
+    const targetLink = hash && hash !== "#top" ? linkForHash(hash) : dashboardLink;
+    setActiveItem(targetLink?.closest(".sidebar-item") ?? dashboardLink?.closest(".sidebar-item"));
+  };
+
+  sidebar.addEventListener("click", (event) => {
+    const link = event.target.closest(".sidebar-link");
+    if (!link || !sidebar.contains(link)) return;
+    setActiveItem(link.closest(".sidebar-item"));
+  });
+
+  activateHash();
+  window.addEventListener("hashchange", activateHash);
+
+  let scrollUpdatePending = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (scrollUpdatePending) return;
+      scrollUpdatePending = true;
+      window.requestAnimationFrame(() => {
+        const activationLine = window.innerHeight * 0.35;
+        let visibleSection = null;
+        sections.forEach(({ id, element }) => {
+          if (element.getBoundingClientRect().top <= activationLine) visibleSection = id;
+        });
+        const activeLink = visibleSection ? linkForHash(`#${visibleSection}`) : dashboardLink;
+        setActiveItem(activeLink?.closest(".sidebar-item") ?? dashboardLink?.closest(".sidebar-item"));
+        scrollUpdatePending = false;
+      });
+    },
+    { passive: true },
+  );
+}
+
 async function loadDashboardData() {
   try {
     const response = await fetch("./assets/static/data.json");
@@ -158,4 +219,5 @@ async function loadDashboardData() {
   }
 }
 
+initSidebarNavigation();
 loadDashboardData();
