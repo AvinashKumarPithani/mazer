@@ -22,3 +22,14 @@
 #kpi-section .stats-icon i::before {
   vertical-align: middle;
 }
+
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 6.25rem;
+  height: 1.75rem;
+  padding: 0 0.65rem;
+  text-align: center;
+  white-space: nowrap;
+}

@@ -70,7 +70,7 @@ function renderDeployments(deployments) {
     const statusCell = document.createElement("td");
     const status = statusStyles[deployment.status] ?? statusStyles.failed;
     const badge = document.createElement("span");
-    badge.className = `badge ${status.badge}`;
+    badge.className = `badge status-pill ${status.badge}`;
     badge.textContent = status.label;
     statusCell.append(badge);
     row.append(statusCell);
@@ -113,7 +113,7 @@ function renderHealth(items) {
     name.className = "fw-bold";
     name.textContent = item.name;
     const badge = document.createElement("span");
-    badge.className = `badge bg-${item.statusType}`;
+    badge.className = `badge status-pill bg-${item.statusType}`;
     badge.textContent = item.status;
     heading.append(name, badge);
 
