@@ -6,7 +6,7 @@ DevPulse is a developer sprint and deployment monitor customized from the Mazer 
 
 ## UI and UX customizations
 
-- `src/sidebar-items.json` keeps navigation focused on Dashboard, Sprint Overview, Deployments, and Analytics. The latter three links jump to dashboard sections; demo-page links have been removed.
+- `src/sidebar-items.json` keeps navigation focused on Dashboard, Build Velocity, Deployments, and Service Health. Each section link jumps to its matching dashboard content; demo-page links have been removed.
 - `src/index.html` replaces the social profile dashboard with four KPI cards: Active Sprints, Successful Builds, Open PRs, and Avg Deploy Time.
 - An ApexCharts visualization shows successful and failed builds across 12 months.
 - The recent deployments table supports live text search and status filtering, with Bootstrap 5 success, warning, and failure badges.

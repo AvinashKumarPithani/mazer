@@ -167,14 +167,35 @@ function initSidebarNavigation() {
     setActiveItem(targetLink?.closest(".sidebar-item") ?? dashboardLink?.closest(".sidebar-item"));
   };
 
+  let clickedSectionId = null;
+  let releaseClickedSectionTimer;
+  const setClickedSection = (id) => {
+    clickedSectionId = id;
+    window.clearTimeout(releaseClickedSectionTimer);
+    releaseClickedSectionTimer = window.setTimeout(() => {
+      clickedSectionId = null;
+    }, 2000);
+  };
+
   sidebar.addEventListener("click", (event) => {
     const link = event.target.closest(".sidebar-link");
     if (!link || !sidebar.contains(link)) return;
     setActiveItem(link.closest(".sidebar-item"));
+
+    const hash = link.getAttribute("href");
+    const target = hash?.startsWith("#") ? document.querySelector(hash) : null;
+    if (target) {
+      event.preventDefault();
+      const id = target.id;
+      if (id === "analytics-section") setClickedSection(id);
+      if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
   });
 
   activateHash();
   window.addEventListener("hashchange", activateHash);
+  window.addEventListener("popstate", activateHash);
 
   let scrollUpdatePending = false;
   window.addEventListener(
@@ -183,11 +204,15 @@ function initSidebarNavigation() {
       if (scrollUpdatePending) return;
       scrollUpdatePending = true;
       window.requestAnimationFrame(() => {
-        const activationLine = window.innerHeight * 0.35;
-        let visibleSection = null;
-        sections.forEach(({ id, element }) => {
-          if (element.getBoundingClientRect().top <= activationLine) visibleSection = id;
-        });
+        const isAtPageBottom =
+          window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24;
+        let visibleSection = isAtPageBottom ? "analytics-section" : clickedSectionId;
+        if (!visibleSection) {
+          const activationLine = window.innerHeight * 0.35;
+          sections.forEach(({ id, element }) => {
+            if (element.getBoundingClientRect().top <= activationLine) visibleSection = id;
+          });
+        }
         const activeLink = visibleSection ? linkForHash(`#${visibleSection}`) : dashboardLink;
         setActiveItem(activeLink?.closest(".sidebar-item") ?? dashboardLink?.closest(".sidebar-item"));
         scrollUpdatePending = false;

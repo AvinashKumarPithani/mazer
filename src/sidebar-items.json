@@ -5,7 +5,7 @@
     "icon": "grid-fill"
   },
   {
-    "name": "Sprint Overview",
+    "name": "Build Velocity",
     "url": "#kpi-section",
     "icon": "lightning-charge-fill"
   },
@@ -15,7 +15,7 @@
     "icon": "cloud-upload-fill"
   },
   {
-    "name": "Analytics",
+    "name": "Service Health",
     "url": "#analytics-section",
     "icon": "bar-chart-fill"
   }
