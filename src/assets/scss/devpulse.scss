@@ -23,6 +23,12 @@
   vertical-align: middle;
 }
 
+#kpi-section h6.text-muted.font-semibold,
+#kpi-section h6.font-extrabold,
+#kpi-section .kpi-delta {
+  white-space: nowrap;
+}
+
 .status-pill {
   display: inline-flex;
   align-items: center;
