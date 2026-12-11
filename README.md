@@ -25,10 +25,10 @@ Dashboard content is stored in `src/assets/static/data.json`:
 
 ## Local setup and build
 
-1. Clone the DevPulse repository and enter the project directory. Replace `<repository-url>` with the URL of your DevPulse Git repository:
+1. Clone the DevPulse repository and enter the project directory:
 
    ```sh
-   git clone <repository-url>
+   git clone https://github.com/AvinashKumarPithani/mazer.git
    cd mazer
    ```
 
@@ -51,6 +51,8 @@ Dashboard content is stored in `src/assets/static/data.json`:
    ```sh
    npm run build
    ```
+
+The repository's `.npmrc` sets `legacy-peer-deps=true` and `ignore-scripts=true` so local installs and Vercel builds bypass the upstream `vite-plugin-static-copy` Vite 5 peer dependency conflict and the `summernote` Husky post-install script. At build time, Vite copies `src/assets/static/` into `dist/assets/static/`.
 
 ## Attribution
 
